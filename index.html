@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bahati Constituency 2027 Voters Idea Portal</title>
+    <style>
+        :root {
+            --kenya-green: #006600;
+            --kenya-red: #bb0000;
+            --primary-blue: #0033aa;
+            --dark-gray: #222;
+            --light-bg: #f4f6f9;
+            --excel-green: #107c41;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            margin: 0;
+            padding: 20px;
+            color: var(--dark-gray);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h3 {
+            color: var(--primary-blue);
+            margin: 0;
+        }
+
+        /* --- PORTAL GRAPHIC DESIGN HEADER BANNER --- */
+        .portal-banner {
+            max-width: 900px;
+            margin: 0 auto 30px auto;
+            background: linear-gradient(135deg, #111 0%, var(--kenya-red) 50%, var(--kenya-green) 100%);
+            padding: 40px 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+            border: 4px solid #ffffff;
+            outline: 3px solid var(--dark-gray);
+            text-align: center;
+        }
+
+        .banner-title {
+            color: #ffffff;
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin: 0;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+            text-transform: uppercase;
+            line-height: 1.3;
+        }
+
+        .banner-subtitle {
+            color: #ffff00;
+            font-size: 1.1rem;
+            margin-top: 12px;
+            margin-bottom: 0;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* --- REGISTRATION FORM --- */
+        .form-section-title {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 8px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            color: #444;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .btn-submit {
+            background: linear-gradient(90deg, var(--primary-blue), #002277);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+
+        /* --- LEDGER ACTION UTILITIES --- */
+        .ledger-container {
+            margin-top: 40px;
+            border-top: 2px dashed #ccc;
+            padding-top: 30px;
+        }
+
+        .ledger-header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .action-buttons-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-excel {
+            background-color: var(--excel-green);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-excel:hover {
+            background-color: #0a5c30;
+        }
+
+        .btn-clear {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            padding: 10px 18px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-clear:hover {
+            background-color: #f5c6cb;
+        }
+
+        /* --- SPREADSHEET TABLE --- */
+        .spreadsheet-wrapper {
+            overflow-x: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .spreadsheet-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        .spreadsheet-table th {
+            background-color: #f1f1f1;
+            color: #333;
+            padding: 12px;
+            border-bottom: 2px solid #ddd;
+            font-weight: 600;
+        }
+
+        .spreadsheet-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .spreadsheet-table tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        .no-records-msg {
+            text-align: center;
+            color: #888;
+            font-style: italic;
+            padding: 20px !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="portal-banner">
+        <div class="banner-title">
+            Bahati Constituency 2027<br>Voters Idea Portal
+        </div>
+        <div class="banner-subtitle">Democratic Vision &middot; Civic Projection Ledger</div>
+    </div>
+
+    <form id="voterPortalForm" onsubmit="logVoterIdea(event)">
+        
+        <div class="form-section-title">Step 1: Personal Identification</div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="voterName">Full Name</label>
+                <input type="text" id="voterName" required placeholder="John Kamau">
+            </div>
+            <div class="form-group">
+                <label for="voterPhone">Phone Number</label>
+                <input type="tel" id="voterPhone" required placeholder="0712345678">
+            </div>
+            <div class="form-group">
+                <label for="voterID">National ID Number</label>
+                <input type="text" id="voterID" required placeholder="34567890">
+            </div>
+        </div>
+
+        <div class="form-section-title">Step 2: 2027 Projected Choices</div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="presChoice">Preferred President</label>
+                <input type="text" id="presChoice" required placeholder="President Candidate">
+            </div>
+            <div class="form-group">
+                <label for="govChoice">Preferred County Governor</label>
+                <input type="text" id="govChoice" required placeholder="Governor Choice">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="mpChoice">Preferred Member of Parliament (MP)</label>
+                <input type="text" id="mpChoice" required placeholder="MP Candidate">
+            </div>
+            <div class="form-group">
+                <label for="mcaChoice">Preferred Member of County Assembly (MCA)</label>
+                <input type="text" id="mcaChoice" required placeholder="MCA Candidate">
+            </div>
+        </div>
+
+        <button type="submit" class="btn-submit">Submit Analytics & Append to Ledger</button>
+    </form>
+
+    <div class="ledger-container">
+        
+        <div class="ledger-header-actions">
+            <h3>Live Bahati Voter Matrix Ledger</h3>
+            <div class="action-buttons-group">
+                <button class="btn-clear" onclick="clearLedger()">❌ Clear Local Matrix</button>
+                <button class="btn-excel" onclick="downloadCSV()">💾 Download Spreadsheet as Excel</button>
+            </div>
+        </div>
+
+        <div class="spreadsheet-wrapper">
+            <table class="spreadsheet-table" id="voterMatrixTable">
+                <thead>
+                    <tr>
+                        <th>Record ID</th>
+                        <th>Voter Full Name</th>
+                        <th>Phone Number</th>
+                        <th>ID Number</th>
+                        <th>Presidential Choice</th>
+                        <th>Governor Choice</th>
+                        <th>MP Choice</th>
+                        <th>MCA Choice</th>
+                    </tr>
+                </thead>
+                <tbody id="ledgerBody">
+                    <tr id="emptyLedgerRow">
+                        <td colspan="8" class="no-records-msg">No submissions processed yet. Submit the form above to add a member.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    // Local array to store voter objects cleanly for perfect CSV conversion
+    let votersRecords = [];
+
+    function logVoterIdea(event) {
+        event.preventDefault();
+
+        // Pull values
+        const name = document.getElementById('voterName').value;
+        const phone = document.getElementById('voterPhone').value;
+        const idNum = document.getElementById('voterID').value;
+        const president = document.getElementById('presChoice').value;
+        const governor = document.getElementById('govChoice').value;
+        const mp = document.getElementById('mpChoice').value;
+        const mca = document.getElementById('mcaChoice').value;
+
+        // Save entry internally
+        const newRecord = {
+            id: votersRecords.length + 1,
+            name: name,
+            phone: phone,
+            idNum: idNum,
+            president: president,
+            governor: governor,
+            mp: mp,
+            mca: mca
+        };
+        votersRecords.push(newRecord);
+
+        // Update the screen display
+        updateTableUI();
+
+        // Reset the form input spaces
+        document.getElementById('voterPortalForm').reset();
+    }
+
+    function updateTableUI() {
+        const tbody = document.getElementById('ledgerBody');
+        tbody.innerHTML = ""; // Clear existing rows
+
+        if (votersRecords.length === 0) {
+            tbody.innerHTML = `
+                <tr id="emptyLedgerRow">
+                    <td colspan="8" class="no-records-msg">No submissions processed yet. Submit the form above to add a member.</td>
+                </tr>
+            `;
+            return;
+        }
+
+        votersRecords.forEach(record => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${record.id}</td>
+                <td><strong>${record.name}</strong></td>
+                <td>${record.phone}</td>
+                <td>${record.idNum}</td>
+                <td>${record.president}</td>
+                <td>${record.governor}</td>
+                <td>${record.mp}</td>
+                <td>${record.mca}</td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    function clearLedger() {
+        if (confirm("Are you sure you want to permanently clear out all input list entries?")) {
+            votersRecords = [];
+            updateTableUI();
+        }
+    }
+
+    // --- RE-ENGINEERED BLOCK: SAFE BROWSER COMPATIBLE DOWNLOAD METHOD ---
+    function downloadCSV() {
+        if (votersRecords.length === 0) {
+            alert("The voter ledger matrix is currently empty. Please record entries before downloading!");
+            return;
+        }
+
+        // Setup the headers for the excel table rows
+        let csvContent = "Record ID,Voter Full Name,Phone Number,ID Number,Presidential Choice,Governor Choice,MP Choice,MCA Choice\n";
+        
+        // Loop through array and build rows safely separated by commas
+        votersRecords.forEach(record => {
+            let row = `"${record.id}","${record.name}","${record.phone}","${record.idNum}","${record.president}","${record.governor}","${record.mp}","${record.mca}"\n`;
+            csvContent += row;
+        });
+
+        // Use modern safe Blob system instead of a broken data URL structure
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        
+        link.setAttribute("href", url);
+        link.setAttribute("download", "Bahati_2027_Voter_Intent_Data.csv");
+        link.style.visibility = 'hidden';
+        
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+</script>
+
+</body>
+</html>
